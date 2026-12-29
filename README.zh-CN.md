@@ -9,18 +9,15 @@
 ## 首次使用
 
 1. 在 LM Studio 下载一个聊天模型，到 **开发者** 页面启动本地服务。开启按需加载，或先在 LM Studio 手动加载模型。
-2. 进入 DSH Desktop 的 **插件 → 安装第三方插件**，在包名或地址栏粘贴下面的安装地址，按提示重启。
+2. [下载安装包](https://github.com/Tao-qu/dsh-lmstudio/releases/download/v1.0.0/dsh-lmstudio-1.0.0.tgz)，保存在固定目录，无需解压。进入 DSH Desktop 的 **插件 → 安装第三方插件**，填写本地文件的完整路径。按提示重启。
 3. 进入 **设置 → LM Studio**。默认地址是 `http://127.0.0.1:1234/v1`。如果启用了认证，在 **连接设置** 输入 API 密钥，保存并测试连接。
 4. 新建会话，选择 **LM Studio → 模型名称**。第一次发送消息时可能需要等模型加载。
 
-```text
-https://github.com/Tao-qu/dsh-lmstudio/releases/download/v1.0.0/dsh-lmstudio-1.0.0.tgz
-```
-
-也可以从 [Releases](https://github.com/Tao-qu/dsh-lmstudio/releases/latest) 下载压缩包，使用本地路径离线安装。习惯使用 CLI 的用户可先退出 Desktop，再运行以下命令。
+也可以直接粘贴[安装包链接](https://github.com/Tao-qu/dsh-lmstudio/releases/download/v1.0.0/dsh-lmstudio-1.0.0.tgz)。如果 DSH 下载超时，请使用上面的本地安装方式。使用 CLI 的用户可先退出 Desktop，将[校验文件](https://github.com/Tao-qu/dsh-lmstudio/releases/download/v1.0.0/SHA256SUMS)保存到安装包所在目录，再在该目录执行以下命令。
 
 ```sh
-dsh plugin --profile desktop add --ignore-scripts https://github.com/Tao-qu/dsh-lmstudio/releases/download/v1.0.0/dsh-lmstudio-1.0.0.tgz
+shasum -a 256 -c SHA256SUMS
+dsh plugin --profile desktop add --offline --ignore-scripts "$PWD/dsh-lmstudio-1.0.0.tgz"
 ```
 
 ## 日常使用

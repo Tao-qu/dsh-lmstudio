@@ -9,18 +9,15 @@ Choose a local **LM Studio** model in the [DeepSeek Harness](https://github.com/
 ## Get started
 
 1. In LM Studio, download a chat model and start the local server in **Developer**. Enable just-in-time loading or load the model yourself.
-2. In DSH Desktop, open **Plugins → Install third-party plugin**. Paste the release URL below. Restart DSH if prompted.
+2. [Download the plugin archive](https://github.com/Tao-qu/dsh-lmstudio/releases/download/v1.0.0/dsh-lmstudio-1.0.0.tgz) to a stable directory. Leave it compressed. In DSH Desktop, open **Plugins → Install third-party plugin**, enter the full path to the local file and restart if prompted.
 3. Open **Settings → LM Studio**. Start with `http://127.0.0.1:1234/v1`. If your server requires a token, enter it in **Connection settings**. Save and test the connection.
 4. Open a new chat and choose **LM Studio → your model**. The first message may take longer while the weights load.
 
-```text
-https://github.com/Tao-qu/dsh-lmstudio/releases/download/v1.0.0/dsh-lmstudio-1.0.0.tgz
-```
-
-For an offline install, download the archive from [Releases](https://github.com/Tao-qu/dsh-lmstudio/releases/latest) and select its local path. To install with the DSH CLI instead, quit Desktop and run the following command.
+You can also paste the [archive URL](https://github.com/Tao-qu/dsh-lmstudio/releases/download/v1.0.0/dsh-lmstudio-1.0.0.tgz) into DSH. If that download times out, use the local file as above. For CLI installation, quit Desktop, save [SHA256SUMS](https://github.com/Tao-qu/dsh-lmstudio/releases/download/v1.0.0/SHA256SUMS) beside the package and run these commands in that directory.
 
 ```sh
-dsh plugin --profile desktop add --ignore-scripts https://github.com/Tao-qu/dsh-lmstudio/releases/download/v1.0.0/dsh-lmstudio-1.0.0.tgz
+shasum -a 256 -c SHA256SUMS
+dsh plugin --profile desktop add --offline --ignore-scripts "$PWD/dsh-lmstudio-1.0.0.tgz"
 ```
 
 ## Everyday use
