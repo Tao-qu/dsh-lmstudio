@@ -1,0 +1,47 @@
+# dsh-lmstudio
+
+[简体中文](README.zh-CN.md) · [Download v1.0.0](https://github.com/Tao-qu/dsh-lmstudio/releases/tag/v1.0.0) · [Configuration and testing](docs/guide.md)
+
+Choose a local **LM Studio** model in the [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) model picker. Keep the conversation, file attachments, permissions and tools in DSH. The plugin runs inside DSH and connects directly to LM Studio on the same computer.
+
+![Two local models in the DeepSeek Harness model picker](docs/picker.png)
+
+## Get started
+
+1. In LM Studio, download a chat model and start the local server in **Developer**. Enable just-in-time loading or load the model yourself.
+2. In DSH Desktop, open **Plugins → Install third-party plugin**. Paste the release URL below. Restart DSH if prompted.
+3. Open **Settings → LM Studio**. Start with `http://127.0.0.1:1234/v1`. If your server requires a token, enter it in **Connection settings**. Save and test the connection.
+4. Open a new chat and choose **LM Studio → your model**. The first message may take longer while the weights load.
+
+```text
+https://github.com/Tao-qu/dsh-lmstudio/releases/download/v1.0.0/dsh-lmstudio-1.0.0.tgz
+```
+
+For an offline install, download the archive from [Releases](https://github.com/Tao-qu/dsh-lmstudio/releases/latest) and select its local path. To install with the DSH CLI instead, quit Desktop and run the following command.
+
+```sh
+dsh plugin --profile desktop add --ignore-scripts https://github.com/Tao-qu/dsh-lmstudio/releases/download/v1.0.0/dsh-lmstudio-1.0.0.tgz
+```
+
+## Everyday use
+
+- **Refresh models** after adding a model. Search the list, hide duplicate entries or set shorter display names. Checking the connection and browsing the list leave the weights unloaded.
+- **Set limits per model.** Adjust context length, output cap and supported reasoning levels. Image and tool support follow LM Studio’s model metadata.
+- **Switch between local models.** Optional on-demand scheduling reuses a loaded instance, merges simultaneous loads and can reclaim idle instances after LM Studio reports insufficient resources. It never replays a generation.
+- **Keep control.** Scheduling starts off. When enabled, the plugin protects manually loaded instances by default. A per-model setting can protect a model or opt its manual instances into eviction.
+
+<details>
+<summary>Preview the settings panel</summary>
+
+![Per-model settings and scheduling in DeepSeek Harness](docs/settings-en.png)
+
+Screenshots use a test catalog. Your model names, limits and port may differ.
+</details>
+
+## Compatibility and privacy
+
+Validated on Apple Silicon with DSH Desktop 0.2.2-rc.5 and LM Studio 0.4.32+3. The plugin uses DSH's bundled pi-ai adapter. Check compatibility after DSH updates. Other operating systems have not been validated.
+
+The provider connects only to loopback HTTP endpoints. DSH stores the credential. The plugin does not open a port, download weights, collect telemetry or fall back to cloud providers. DSH tools, integrations and other providers have their own permissions and network behavior.
+
+See the [guide](docs/guide.md) for installation checks, scheduler behavior, limitations, offline verification and removal. This is an independent community project.

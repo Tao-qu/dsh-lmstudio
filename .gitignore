@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+*.log
+.env*
+.credentials*
+*.safetensors
+model.yaml
+
+node_modules/
+*.tgz

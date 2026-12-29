@@ -1,0 +1,19 @@
+# Example only. Replace the keys with identifiers from GET /api/v1/models.
+- id: lmstudio
+  name: dsh-lmstudio
+  config:
+    baseURL: http://127.0.0.1:1234/v1
+    apiKeyEnv: DSH_LMSTUDIO_KEY
+    scheduler:
+      enabled: false
+    overrides:
+      local/qwen3.8-27b:
+        name: Qwen3.8-27B
+        contextWindow: 65536
+        maxTokens: 4096
+        defaultEffort: "off"
+      local/qwen4-35b-a3b:
+        name: Qwen4-35B-A3B
+        contextWindow: 32768
+        maxTokens: 4096
+        defaultEffort: "off"

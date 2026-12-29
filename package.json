@@ -1,0 +1,60 @@
+{
+  "name": "dsh-lmstudio",
+  "version": "1.0.0",
+  "description": "Bring local LM Studio models into DeepSeek Harness with native settings and optional on-demand scheduling.",
+  "type": "module",
+  "engines": {
+    "dsh": ">=0.2.2-rc.5 <0.3.0",
+    "node": ">=22.19.0"
+  },
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./client": "./lib/client.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./bundle.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-renderer"
+      ]
+    }
+  },
+  "files": [
+    "lib/**/*.js",
+    "bundle.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "examples/desktop.yml"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.client.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "check": "npm test && git diff --exit-code -- lib"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Tao-qu/dsh-lmstudio.git"
+  },
+  "homepage": "https://github.com/Tao-qu/dsh-lmstudio",
+  "bugs": {
+    "url": "https://github.com/Tao-qu/dsh-lmstudio/issues"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "lm-studio",
+    "local-llm",
+    "mlx",
+    "gguf"
+  ]
+}
