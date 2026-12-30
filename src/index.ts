@@ -1,3 +1,4 @@
+import { installDaily, type DailyHost } from './early.js'
 import z from '@deepseek-ai/schemastery'
 import {
   catalog,
@@ -70,7 +71,7 @@ interface Host extends Context {
   inject(services: string[], fn: (ctx: Server) => void): void
 }
 type Listing = Awaited<ReturnType<typeof readCatalog>>
-export function apply(ctx: Host, config: ConfigValue) {
+export function apply(ctx: Host & DailyHost, config: ConfigValue) {
   const connection = (): Connection => ({
     url: localURL(config.baseURL.get()),
     ref: config.apiKeyEnv.get(),
@@ -79,6 +80,8 @@ export function apply(ctx: Host, config: ConfigValue) {
   let current = connection()
   let source: Listing = { data: { models: [] }, defaults: [] }
   let models: Entry[] = []
+  if (config.dailyTools)
+    installDaily(ctx, (id) => models.some((m) => m.id === id && m.enabled && m.toolUse))
   let lastOverrides: Overrides
   let status: UserError | undefined
   let next = 0
@@ -217,7 +220,11 @@ export function apply(ctx: Host, config: ConfigValue) {
             }
             throw error
           }
-          if (current.url !== url || current.ref !== ref || current.useCredential !== useCredential) {
+          if (
+            current.url !== url ||
+            current.ref !== ref ||
+            current.useCredential !== useCredential
+          ) {
             current = connection()
             binding = bind(current, config.scheduler.get())
           }
@@ -231,7 +238,8 @@ export function apply(ctx: Host, config: ConfigValue) {
           const values: Record<string, unknown> = { overrides: nextOverrides }
           const changed = enabled !== before.schedulerEnabled
           if (changed) {
-            if (enabled && !before.cliAvailable) throw new UserError('未安装 LM Studio CLI', 400, 'cli')
+            if (enabled && !before.cliAvailable)
+              throw new UserError('未安装 LM Studio CLI', 400, 'cli')
             values.scheduler = { ...config.scheduler.get(), enabled }
           }
           await persist(values)

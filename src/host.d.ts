@@ -60,3 +60,6 @@ declare module '@deepseek-ai/schemastery' {
   }
   export default z
 }
+declare module '@deepseek-ai/dsh-tools' {
+  export function defineTool<T extends {name: string;description: string}>(options: T): T
+}

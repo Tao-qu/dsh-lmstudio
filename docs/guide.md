@@ -76,3 +76,13 @@ Select a different provider first. Use DSH's plugin manager or quit Desktop and 
 DSH checks the `engines.dsh` range in the installed archive at startup. If the installed plugin is listed but inactive, check the version warning before editing credentials or downloading models again. A newer build inside a supported range normally needs no plugin release. A new host line should be verified before extending the range.
 
 For 1.0.1, the previous baseline was 0.2.2-rc.5. The new acceptance target was 0.4.0-rc.2. The 0.3 series was not tested. Avoid permanent version exemptions. Use the integration commands above with the new CLI and a clean profile, then check the model picker, switch between unlike windows, and send an image. A passing catalog check alone can miss incompatible compaction or attachment APIs.
+
+## Daily tools
+
+The opt-in `dailyTools` setting targets LM Studio models advertising tool use. A large native menu has at least 40 entries including `bash` and `read`, without `run_code`. Unknown extensions, explicitly deferred definitions and already loaded MCP entries are retained. Each search is limited to five non-deferred matches, with ten recent discoveries retained in memory. Explicit names and essential tools can exceed the soft 12,000-character specialist budget. This heuristic does not estimate model tokens.
+
+On compatible hosts, the plugin listens to `agent/inbox/claimed` and supplies a scoped view through `tools.setHosts`. It preserves the root's ordering and definition identities. The finder returns tool names and never invokes them. Normal DSH step checks and approvals still apply. Switching providers bypasses the local selection. Short follow-ups preserve intent while unrelated user turns reset it. Discovery state is transient. After a restart, name the service again if needed.
+
+If the host lacks this interface or another plugin already owns the registry, the adapter can still filter outgoing local requests. The fallback has no finder and does not change host accounting. Use **all tools** to request the original menu for a task. Use **dailyTools** set to **false** and restart to disable both paths.
+
+Run the large-catalog integration test on macOS with `python3 scripts/tools-acceptance.py dsh-lmstudio-1.3.0.tgz`. It uses mock endpoints, a synthetic tool bundle and disposable DSH profiles.

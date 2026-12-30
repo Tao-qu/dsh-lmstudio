@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0
+
+- Select tools for eligible local agents before step capture with DSH 0.4 host APIs. Keep request-side fallback for other supported hosts.
+- Rank candidates locally with Chinese bigrams and BM25. Bound discovery state to one agent and task.
+- Add a read-only tool finder. DSH validates and executes the original tool on a subsequent step.
+- Exercise discovery, denied undeclared calls, topic changes and cloud catalog isolation in a disposable profile.
+
 ## 1.1.0
 
 - Add opt-in local tool selection for large DSH menus. Keep file tools, ongoing calls and explicit full-tool requests available.

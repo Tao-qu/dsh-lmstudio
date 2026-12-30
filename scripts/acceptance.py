@@ -103,7 +103,14 @@ class MockAPI(http.server.BaseHTTPRequestHandler):
                 item["usage"] = dict(prompt_tokens=123, completion_tokens=3, total_tokens=126)
             self.wfile.write(("data: " + json.dumps(item) + "\n\n").encode())
 
-        if s.read_file and len(s.calls) == 1:
+        scripted = getattr(s, 'tool_script', ())
+        if len(s.calls) <= len(scripted):
+            name, args = scripted[len(s.calls)-1]
+            call = dict(index=0, id=f"tool{len(s.calls)}", type="function",
+                        function=dict(name=name, arguments=json.dumps(args)))
+            chunk(dict(role="assistant", tool_calls=[call]))
+            chunk({}, "tool_calls")
+        elif s.read_file and len(s.calls) == 1:
             call = dict(index=0, id="tool001", type="function",
                         function=dict(name="read", arguments=json.dumps(dict(file_path="probe.txt"))))
             chunk(dict(role="assistant", tool_calls=[call]))

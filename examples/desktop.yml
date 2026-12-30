@@ -4,6 +4,7 @@
   config:
     baseURL: http://127.0.0.1:1234/v1
     apiKeyEnv: DSH_LMSTUDIO_KEY
+    dailyTools: true
     scheduler:
       enabled: false
     overrides:
@@ -14,6 +15,6 @@
         defaultEffort: "off"
       local/qwen4-35b-a3b:
         name: Qwen4-35B-A3B
-        contextWindow: 32768
+        contextWindow: 131072
         maxTokens: 4096
         defaultEffort: "off"

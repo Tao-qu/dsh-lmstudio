@@ -8,13 +8,13 @@ Choose a local **LM Studio** model in the [DeepSeek Harness](https://github.com/
 
 **Upgrading from v1.0.0?** If DSH lists the plugin as inactive after an update, use the offline command below to install v1.0.1. Keep your profile and model files. No version exemption is required.
 
-## Local daily use in 1.1
+## Everyday tools in 1.3
 
-Set `dailyTools: true` under the existing LM Studio plugin's `config` in the active profile to enable a smaller local request. Restart DSH after editing. The default is off. Build from this checkout with `npm ci && npm run build && npm pack` for the development version. Download links below refer to the previous public release.
+Build this version with `npm ci && npm run build && npm pack`. The download links below point to the earlier public release. Add `dailyTools: true` under the existing LM Studio plugin's `config` in the active profile, then restart DSH. It is off by default.
 
-With 40 or more tools including bash and read, the adapter keeps everyday file and shell tools, skills and unknown extensions. It selects known specialist families by keywords in the last three user messages, explicit tool names and recorded calls. Name the service (for example, Notion or ComfyUI) or include **all tools** in a request if a tool is missing. Smaller menus and requests without the expected structure pass through.
+Use Standard mode. Ask in ordinary language or mention the service and action. On compatible DSH 0.4 hosts the plugin narrows large native menus before DSH budgets a step. It keeps common file tools, matches names and intent, and ranks specialist descriptions locally. If a tool is missing, the model can use `lmstudio_find_tools` to make matches available on the next step. A follow-up like “continue” retains the selection. A new topic clears discovery results. Ask for **all tools** to use the full menu allowed by the preset.
 
-Filtering happens after DSH computes its budget. Host estimates and early compaction can still reflect the full catalog. Keep sufficient context configured. The filter cannot grant permissions or enforce isolation. Other providers keep their original requests.
+Selection is heuristic and does not grant permissions. Small menus, PTC and other providers retain their native catalogs. Older hosts or an occupied execution-host registry use request-only filtering, so DSH can still count the full menu. See [how it works](docs/guide.md#daily-tools).
 
 ## Get started
 
