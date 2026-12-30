@@ -1,3 +1,4 @@
+import { dailyRequest } from './daily.js'
 import { setTimeout as delay } from 'node:timers/promises'
 import { LlmError, resolveImageAttachmentAccess, resolveRetryPolicy } from '@deepseek-ai/dsh-llm'
 import { PiAiAdapter, type Request } from '@deepseek-ai/dsh-llm-pi-ai'
@@ -113,7 +114,7 @@ function delegate(ctx: Context, baseUrl: string, token: () => Promise<string>, m
   })
 }
 
-export type Binding = { url: string; token: () => Promise<string>; scheduler?: Scheduler }
+export type Binding = { dailyTools?: boolean; url: string; token: () => Promise<string>; scheduler?: Scheduler }
 export class LocalAdapter {
   private entries = new Map<string, { model: Entry; delegate: PiAiAdapter; binding: Binding }>()
   constructor(
@@ -190,7 +191,7 @@ export class LocalAdapter {
       const active =
         id === model.id ? route : delegate(this.ctx, binding.url, binding.token, { ...model, id })
       yield* active.stream({
-        ...request,
+        ...(binding.dailyTools && model.toolUse ? dailyRequest(request) : request),
         model: id,
         ...(model.toolUse ? {} : { tools: [] }),
         maxTokens: Math.min(request.maxTokens ?? model.maxTokens, model.maxTokens),

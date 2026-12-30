@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- Add opt-in local tool selection for large DSH menus. Keep file tools, ongoing calls and explicit full-tool requests available.
+- Skip standalone catalogs for inactive specialist tools on local requests.
+
 ## 1.0.1
 
 - Support DSH 0.4 starting with 0.4.0-rc.2 and retain the existing 0.2 compatibility range.

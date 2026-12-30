@@ -8,6 +8,14 @@ Choose a local **LM Studio** model in the [DeepSeek Harness](https://github.com/
 
 **Upgrading from v1.0.0?** If DSH lists the plugin as inactive after an update, use the offline command below to install v1.0.1. Keep your profile and model files. No version exemption is required.
 
+## Local daily use in 1.1
+
+Set `dailyTools: true` under the existing LM Studio plugin's `config` in the active profile to enable a smaller local request. Restart DSH after editing. The default is off. Build from this checkout with `npm ci && npm run build && npm pack` for the development version. Download links below refer to the previous public release.
+
+With 40 or more tools including bash and read, the adapter keeps everyday file and shell tools, skills and unknown extensions. It selects known specialist families by keywords in the last three user messages, explicit tool names and recorded calls. Name the service (for example, Notion or ComfyUI) or include **all tools** in a request if a tool is missing. Smaller menus and requests without the expected structure pass through.
+
+Filtering happens after DSH computes its budget. Host estimates and early compaction can still reflect the full catalog. Keep sufficient context configured. The filter cannot grant permissions or enforce isolation. Other providers keep their original requests.
+
 ## Get started
 
 1. In LM Studio, download a chat model and start the local server in **Developer**. Enable just-in-time loading or load the model yourself.

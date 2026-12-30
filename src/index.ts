@@ -28,6 +28,7 @@ import {
 export const name = 'lmstudio'
 export const inject = ['llm']
 export const Config = z.object({
+  dailyTools: z.boolean().default(false),
   baseURL: z.string().default(defaultUrl).volatile(),
   useCredential: z.boolean().default(true).volatile(),
   apiKeyEnv: z.string().role('credential-ref').default(defaultKey).volatile(),
@@ -57,6 +58,7 @@ export const Config = z.object({
 })
 type Live<T> = { get(): T }
 interface ConfigValue {
+  dailyTools: boolean
   baseURL: Live<string>
   apiKeyEnv: Live<string>
   useCredential: Live<boolean>
@@ -93,6 +95,7 @@ export function apply(ctx: Host, config: ConfigValue) {
       return c.useCredential ? credential(ctx, c.ref) : ''
     }
     return {
+      dailyTools: config.dailyTools,
       url: c.url,
       token,
       scheduler: options.enabled
