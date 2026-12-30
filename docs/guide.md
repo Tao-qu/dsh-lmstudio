@@ -59,12 +59,13 @@ npm pack --ignore-scripts
 `npm run check` also checks that the prebuilt files match the TypeScript sources. The following integration tests use disposable DSH profiles and a local simulator. They require macOS and DSH Desktop. The UI test also requires Chrome and Playwright available to Node.
 
 ```sh
-python3 -IB scripts/acceptance.py "$PWD/dsh-lmstudio-1.0.1.tgz"
-python3 -IB scripts/scheduler-acceptance.py "$PWD/dsh-lmstudio-1.0.1.tgz"
-python3 -B scripts/verify-ui.py "$PWD/dsh-lmstudio-1.0.1.tgz"
+python3 -IB scripts/acceptance.py "$PWD/dsh-lmstudio-1.3.0.tgz"
+python3 -IB scripts/scheduler-acceptance.py "$PWD/dsh-lmstudio-1.3.0.tgz"
+python3 -B scripts/tools-acceptance.py "$PWD/dsh-lmstudio-1.3.0.tgz"
+python3 -B scripts/verify-ui.py "$PWD/dsh-lmstudio-1.3.0.tgz"
 ```
 
-To check a downloaded release, place the archive and `SHA256SUMS` together and run `shasum -a 256 -c SHA256SUMS`. For an offline install, quit DSH Desktop and use `dsh plugin --profile desktop add --offline --ignore-scripts "$PWD/dsh-lmstudio-1.0.1.tgz"`. Keep the archive in a stable directory.
+To check a downloaded release, place the archive and `SHA256SUMS` together and run `shasum -a 256 -c SHA256SUMS`. For an offline install, quit DSH Desktop and use `dsh plugin --profile desktop add --offline --ignore-scripts "$PWD/dsh-lmstudio-1.3.0.tgz"`. Keep the archive in a stable directory.
 
 ## Removal
 
