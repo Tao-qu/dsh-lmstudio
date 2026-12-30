@@ -59,13 +59,20 @@ npm pack --ignore-scripts
 `npm run check` also checks that the prebuilt files match the TypeScript sources. The following integration tests use disposable DSH profiles and a local simulator. They require macOS and DSH Desktop. The UI test also requires Chrome and Playwright available to Node.
 
 ```sh
-python3 -IB scripts/acceptance.py "$PWD/dsh-lmstudio-1.0.0.tgz"
-python3 -IB scripts/scheduler-acceptance.py "$PWD/dsh-lmstudio-1.0.0.tgz"
-python3 -B scripts/verify-ui.py "$PWD/dsh-lmstudio-1.0.0.tgz"
+python3 -IB scripts/acceptance.py "$PWD/dsh-lmstudio-1.0.1.tgz"
+python3 -IB scripts/scheduler-acceptance.py "$PWD/dsh-lmstudio-1.0.1.tgz"
+python3 -B scripts/verify-ui.py "$PWD/dsh-lmstudio-1.0.1.tgz"
 ```
 
-To check a downloaded release, place the archive and `SHA256SUMS` together and run `shasum -a 256 -c SHA256SUMS`. For an offline install, quit DSH Desktop and use `dsh plugin --profile desktop add --offline --ignore-scripts "$PWD/dsh-lmstudio-1.0.0.tgz"`. Keep the archive in a stable directory.
+To check a downloaded release, place the archive and `SHA256SUMS` together and run `shasum -a 256 -c SHA256SUMS`. For an offline install, quit DSH Desktop and use `dsh plugin --profile desktop add --offline --ignore-scripts "$PWD/dsh-lmstudio-1.0.1.tgz"`. Keep the archive in a stable directory.
 
 ## Removal
 
 Select a different provider first. Use DSH's plugin manager or quit Desktop and run `dsh plugin --profile desktop remove --offline --ignore-scripts dsh-lmstudio`. Remove only the `lmstudio` entry from the profile patch if retained. Sessions and weights are owned by their respective applications.
+
+
+## Checking a DSH upgrade
+
+DSH checks the `engines.dsh` range in the installed archive at startup. If the installed plugin is listed but inactive, check the version warning before editing credentials or downloading models again. A newer build inside a supported range normally needs no plugin release. A new host line should be verified before extending the range.
+
+For 1.0.1, the previous baseline was 0.2.2-rc.5. The new acceptance target was 0.4.0-rc.2. The 0.3 series was not tested. Avoid permanent version exemptions. Use the integration commands above with the new CLI and a clean profile, then check the model picker, switch between unlike windows, and send an image. A passing catalog check alone can miss incompatible compaction or attachment APIs.

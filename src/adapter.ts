@@ -93,7 +93,11 @@ function delegate(ctx: Context, baseUrl: string, token: () => Promise<string>, m
         maxRequestImages: 50,
         imageOffloadCountQuantum: 10,
         requestImagePixelBudget: 4194304,
+        // 0.2 uses the raw request setting. 0.4 consumes a resolved
+        // per-image cap and apportions the base64 budget across 20 images.
         requestImageMaxBytes: 1048576,
+        maxImageBytes: 1048576,
+        requestImageBudgetCount: 20,
         streamIdleTimeoutMs: 2400000,
         timeoutMs: 4200000,
       },

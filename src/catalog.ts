@@ -122,14 +122,15 @@ export function catalog(data: unknown, overrides: Overrides): Entry[] {
   return models
 }
 
-// Apply only to the DSH compaction engine of an agent preset. DSH's 65536-token
-// default headroom exceeds many local windows and otherwise blocks model switching.
+// DSH 0.4 reserves a quarter of the remaining summary room as a margin.
+// Keep at least 2048 usable tokens while using only fields also understood by 0.2.
+// Never change an existing user policy or the host's global defaults.
 export function modelPolicies(config: unknown, ids: Iterable<string>) {
   const base = object(config) ? config : {}
   const policies = Array.isArray(base.modelPolicies) ? [...base.modelPolicies] : []
   for (const model of ids) {
     if (policies.some((p) => p.provider === provider && p.model === model)) continue
-    policies.push({ provider, model, headroomTokens: 2048, maxTokens: 2048 })
+    policies.push({ provider, model, headroomTokens: 3072, maxTokens: 2048 })
   }
   return { ...base, modelPolicies: policies }
 }

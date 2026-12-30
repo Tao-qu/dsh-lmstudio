@@ -46,6 +46,8 @@ try {
   await page.goto(url.href)
   if (!restart) await button('继续').click()
   async function openSettings() {
+    // DSH 0.4 closes open dialogs when the initial workspace finishes restoring.
+    await button(restart ? /^Select model/ : /^请?选择模型/).first().waitFor()
     await button(restart ? 'Account menu' : '账号菜单').click()
     await page.getByText(settingsTitle, { exact: true }).first().click()
   }

@@ -106,7 +106,18 @@ test('leave manual model and unrelated provider compaction policies intact', () 
   assert.deepEqual(result.modelPolicies[2], {
     provider: 'mac-local',
     model: 'b',
-    headroomTokens: 2048,
+    headroomTokens: 3072,
     maxTokens: 2048,
   })
+})
+
+test('DSH 0.4 leaves enough summary room when switching local models', () => {
+  const [policy] = modelPolicies({}, ['local/test']).modelPolicies
+  for (const window of [8192, 16384, 32768, 65536]) {
+    const threshold = Math.floor(Math.min(window * 0.9, window - policy.headroomTokens))
+    const room = window - threshold
+    // DSH 0.4 reserves up to a quarter of available space for estimation error.
+    const summaryCap = Math.floor(room - Math.min(32768, room / 4))
+    assert.ok(summaryCap >= policy.maxTokens, 'insufficient summary space at ' + window)
+  }
 })

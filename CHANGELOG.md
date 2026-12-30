@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+- Support DSH 0.4 starting with 0.4.0-rc.2 and retain the existing 0.2 compatibility range.
+- Reserve enough summary space for local model switches under the new compaction policy.
+- Supply both the new and legacy image budgets to the bundled adapter.
+- Wait for the workspace to finish restoring before opening settings in the Web smoke test.
+
 ## 1.0.0
 
 First public release for DeepSeek Harness.
