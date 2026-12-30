@@ -1,23 +1,25 @@
 # dsh-lmstudio
 
-[English](README.md) · [下载 v1.0.0](https://github.com/Tao-qu/dsh-lmstudio/releases/tag/v1.0.0) · [配置与验证](docs/guide.md)
+[English](README.md) · [下载 v1.0.1](https://github.com/Tao-qu/dsh-lmstudio/releases/tag/v1.0.1) · [配置与验证](docs/guide.md)
 
 在 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的模型选择器里直接使用本机 **LM Studio** 模型。聊天、附件、权限和工具执行沿用 DSH。插件运行在 DSH 进程内，无需另外启动代理服务。
 
 ![DSH 的本地模型选择器](docs/picker.png)
 
+**从 v1.0.0 升级**　如果 DSH 更新后显示插件未运行，请用下方的离线命令安装 v1.0.1。保留原有配置，无需重新下载模型或启用版本豁免。
+
 ## 首次使用
 
 1. 在 LM Studio 下载一个聊天模型，到 **开发者** 页面启动本地服务。开启按需加载，或先在 LM Studio 手动加载模型。
-2. [下载安装包](https://github.com/Tao-qu/dsh-lmstudio/releases/download/v1.0.0/dsh-lmstudio-1.0.0.tgz)，保存在固定目录，无需解压。进入 DSH Desktop 的 **插件 → 安装第三方插件**，填写本地文件的完整路径。按提示重启。
+2. [下载安装包](https://github.com/Tao-qu/dsh-lmstudio/releases/download/v1.0.1/dsh-lmstudio-1.0.1.tgz)，保存在固定目录，无需解压。进入 DSH Desktop 的 **插件 → 安装第三方插件**，填写本地文件的完整路径。按提示重启。
 3. 进入 **设置 → LM Studio**。默认地址是 `http://127.0.0.1:1234/v1`。如果启用了认证，在 **连接设置** 输入 API 密钥，保存并测试连接。
 4. 新建会话，选择 **LM Studio → 模型名称**。第一次发送消息时可能需要等模型加载。
 
-也可以直接粘贴[安装包链接](https://github.com/Tao-qu/dsh-lmstudio/releases/download/v1.0.0/dsh-lmstudio-1.0.0.tgz)。如果 DSH 下载超时，请使用上面的本地安装方式。使用 CLI 的用户可先退出 Desktop，将[校验文件](https://github.com/Tao-qu/dsh-lmstudio/releases/download/v1.0.0/SHA256SUMS)保存到安装包所在目录，再在该目录执行以下命令。
+也可以直接粘贴[安装包链接](https://github.com/Tao-qu/dsh-lmstudio/releases/download/v1.0.1/dsh-lmstudio-1.0.1.tgz)。如果 DSH 下载超时，请使用上面的本地安装方式。使用 CLI 的用户可先退出 Desktop，将[校验文件](https://github.com/Tao-qu/dsh-lmstudio/releases/download/v1.0.1/SHA256SUMS)保存到安装包所在目录，再在该目录执行以下命令。
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-dsh plugin --profile desktop add --offline --ignore-scripts "$PWD/dsh-lmstudio-1.0.0.tgz"
+dsh plugin --profile desktop add --offline --ignore-scripts "$PWD/dsh-lmstudio-1.0.1.tgz"
 ```
 
 ## 日常使用
@@ -37,7 +39,7 @@ dsh plugin --profile desktop add --offline --ignore-scripts "$PWD/dsh-lmstudio-1
 
 ## 兼容性与隐私
 
-已在 Apple Silicon、DSH Desktop 0.2.2-rc.5、LM Studio 0.4.32+3 验证。插件复用 DSH 内置的 pi-ai 适配器，升级 DSH 后建议先测试连接。其他系统尚未验证。
+v1.0.1 已在 Apple Silicon、DSH Desktop 0.4.0-rc.2 和 LM Studio 0.4.32+3 上验证。保留原先的 0.2 兼容范围，未验证 0.3 系列。插件复用 DSH 内置的 pi-ai 适配器，升级 DSH 后建议先测试连接。其他系统尚未验证。
 
 模型服务限本机 HTTP 回环地址。凭据由 DSH 管理。插件不新增端口、不下载权重、不采集遥测、不自动转发到云端。DSH 工具、外部集成和其他提供商仍按各自权限运行。本项目由社区独立维护。
 

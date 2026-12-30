@@ -1,23 +1,25 @@
 # dsh-lmstudio
 
-[简体中文](README.zh-CN.md) · [Download v1.0.0](https://github.com/Tao-qu/dsh-lmstudio/releases/tag/v1.0.0) · [Configuration and testing](docs/guide.md)
+[简体中文](README.zh-CN.md) · [Download v1.0.1](https://github.com/Tao-qu/dsh-lmstudio/releases/tag/v1.0.1) · [Configuration and testing](docs/guide.md)
 
 Choose a local **LM Studio** model in the [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) model picker. Keep the conversation, file attachments, permissions and tools in DSH. The plugin runs inside DSH and connects directly to LM Studio on the same computer.
 
 ![Two local models in the DeepSeek Harness model picker](docs/picker.png)
 
+**Upgrading from v1.0.0?** If DSH lists the plugin as inactive after an update, use the offline command below to install v1.0.1. Keep your profile and model files. No version exemption is required.
+
 ## Get started
 
 1. In LM Studio, download a chat model and start the local server in **Developer**. Enable just-in-time loading or load the model yourself.
-2. [Download the plugin archive](https://github.com/Tao-qu/dsh-lmstudio/releases/download/v1.0.0/dsh-lmstudio-1.0.0.tgz) to a stable directory. Leave it compressed. In DSH Desktop, open **Plugins → Install third-party plugin**, enter the full path to the local file and restart if prompted.
+2. [Download the plugin archive](https://github.com/Tao-qu/dsh-lmstudio/releases/download/v1.0.1/dsh-lmstudio-1.0.1.tgz) to a stable directory. Leave it compressed. In DSH Desktop, open **Plugins → Install third-party plugin**, enter the full path to the local file and restart if prompted.
 3. Open **Settings → LM Studio**. Start with `http://127.0.0.1:1234/v1`. If your server requires a token, enter it in **Connection settings**. Save and test the connection.
 4. Open a new chat and choose **LM Studio → your model**. The first message may take longer while the weights load.
 
-You can also paste the [archive URL](https://github.com/Tao-qu/dsh-lmstudio/releases/download/v1.0.0/dsh-lmstudio-1.0.0.tgz) into DSH. If that download times out, use the local file as above. For CLI installation, quit Desktop, save [SHA256SUMS](https://github.com/Tao-qu/dsh-lmstudio/releases/download/v1.0.0/SHA256SUMS) beside the package and run these commands in that directory.
+You can also paste the [archive URL](https://github.com/Tao-qu/dsh-lmstudio/releases/download/v1.0.1/dsh-lmstudio-1.0.1.tgz) into DSH. If that download times out, use the local file as above. For CLI installation, quit Desktop, save [SHA256SUMS](https://github.com/Tao-qu/dsh-lmstudio/releases/download/v1.0.1/SHA256SUMS) beside the package and run these commands in that directory.
 
 ```sh
 shasum -a 256 -c SHA256SUMS
-dsh plugin --profile desktop add --offline --ignore-scripts "$PWD/dsh-lmstudio-1.0.0.tgz"
+dsh plugin --profile desktop add --offline --ignore-scripts "$PWD/dsh-lmstudio-1.0.1.tgz"
 ```
 
 ## Everyday use
@@ -37,7 +39,7 @@ Screenshots use a test catalog. Your model names, limits and port may differ.
 
 ## Compatibility and privacy
 
-Validated on Apple Silicon with DSH Desktop 0.2.2-rc.5 and LM Studio 0.4.32+3. The plugin uses DSH's bundled pi-ai adapter. Check compatibility after DSH updates. Other operating systems have not been validated.
+We tested v1.0.1 on Apple Silicon with DSH Desktop 0.4.0-rc.2 and LM Studio 0.4.32+3. The existing 0.2 compatibility range is retained. The 0.3 series is untested. The plugin uses DSH's bundled pi-ai adapter. Check compatibility after DSH updates. Other operating systems have not been validated.
 
 The provider connects only to loopback HTTP endpoints. DSH stores the credential. The plugin does not open a port, download weights, collect telemetry or fall back to cloud providers. DSH tools, integrations and other providers have their own permissions and network behavior.
 
